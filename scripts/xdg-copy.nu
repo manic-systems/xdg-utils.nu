@@ -9,8 +9,8 @@ def --env copy_kde [source: string, dest: string] {
     }
     exit_failure_operation_failed
 }
-# Copy on GNOME
-def --env copy_gnome [source: string, dest: string] {
+# Copy with GIO
+def --env copy_gio [source: string, dest: string] {
     if (which gio | is-empty) {
         exit_failure_operation_impossible $"no method available for copying '($source)' to '($dest)'"
     }
@@ -62,12 +62,6 @@ def --wrapped main [...args] {
     detectDE
     match ($env.DE? | default "") {
         "kde" => { copy_kde $source $dest }
-        "gnome" => { copy_gnome $source $dest }
-        "cinnamon" => { copy_gnome $source $dest }
-        "lxde" => { copy_gnome $source $dest }
-        "mate" => { copy_gnome $source $dest }
-        "xfce" => { copy_gnome $source $dest }
-        "budgie" => { copy_gnome $source $dest }
+        _ => { copy_gio $source $dest }
     }
-    exit_failure_operation_impossible $"no method available for copying '($source)' to '($dest)'"
 }
