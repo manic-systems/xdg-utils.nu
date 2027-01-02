@@ -12,7 +12,7 @@ repository             = "https://github.com/manic-systems/xdg-utils.nu"
 readme                 = "../../README.md"
 
 [dependencies]
-nu-plugin   = "0.117.0"
+nu-plugin   = "0.118.0"
 nu-protocol = { features = [ "plugin" ], version = "0.117.0" }
 xdg-core    = { path = "../xdg-core" }
 
